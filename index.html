@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070d17">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="BioNex : encyclopédie SVT et sciences, consultation rapide et sans bruit.">
+  <title>BIONEX — Archives de la Nature &amp; du Vivant</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Aller au contenu</a>
+
+  <header class="topbar">
+    <button class="brand" id="btn-home" type="button" aria-label="BioNex, retour à l'accueil">
+      <span class="brand-mark" aria-hidden="true">◆</span>
+      <span class="brand-name">BIONEX</span>
+      <span class="brand-sub">— Archives de la Nature &amp; du Vivant</span>
+    </button>
+
+    <div class="top-right">
+      <span class="net" id="net" hidden>Hors connexion</span>
+      <button class="icon-btn" id="btn-theme" type="button" aria-label="Changer de thème (clair / sombre)">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+      </button>
+      <nav class="nav" aria-label="Navigation principale">
+        <button type="button" data-nav="home">Accueil</button>
+        <button type="button" data-nav="search">Recherche</button>
+        <button type="button" data-nav="review">Réviser</button>
+        <button type="button" data-nav="favorites">Favoris <span class="count" id="fav-count" hidden>0</span></button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- Vue : accueil -->
+    <section class="view" id="view-home" data-view="home">
+      <div class="hero">
+        <p class="eyebrow">Du monde cellulaire au monde naturel</p>
+        <h1>Explorer  Découvrir  Comprendre</h1>
+        <p class="lead">Plonge dans les rouages qui animent notre environnement, depuis les mécanismes invisibles de l'ADN et des cellules jusqu'à la diversité des animaux, la richesse des sols et l'histoire des roches. BIONEX rassemble des fiches claires et structurées pour relier toutes les échelles du vivant et de la nature.</p>
+        <div class="chips" id="topic-chips" aria-label="Sujets suggérés"></div>
+      </div>
+
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Explorer</p>
+          <h2>Parcourir par thème</h2>
+        </div>
+      </div>
+      <div class="themes" id="theme-grid"></div>
+
+      <div id="recent-block" hidden>
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Historique</p>
+            <h2>Consultées récemment</h2>
+          </div>
+          <button class="link-btn" id="clear-history" type="button">Effacer l'historique</button>
+        </div>
+        <div class="grid" id="recent-grid"></div>
+      </div>
+    </section>
+
+    <!-- Vue : recherche -->
+    <section class="view" id="view-search" data-view="search" hidden>
+      <div class="panel">
+        <p class="eyebrow">Recherche</p>
+        <h2 class="panel-title">Explorer les fiches</h2>
+        <p class="panel-text">Écris un mot-clé puis appuie sur Recherche pour afficher les fiches.</p>
+        <form class="search" id="search-form" role="search" autocomplete="off">
+          <label class="sr-only" for="search-input">Rechercher une notion</label>
+          <div class="search-field">
+            <input id="search-input" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggest-list" placeholder="Ex. : ADN, mitose, roche, faune, sol..." enterkeyhint="search" autocapitalize="none" spellcheck="false">
+            <ul class="suggest" id="suggest-list" role="listbox" aria-label="Suggestions" hidden></ul>
+          </div>
+          <button class="btn" type="submit">Recherche</button>
+          <button class="btn-text" id="btn-reset" type="button">Réinitialiser</button>
+        </form>
+      </div>
+
+      <div class="results-head">
+        <div>
+          <p class="eyebrow">Résultats</p>
+          <h2 id="search-title">Suggestions</h2>
+        </div>
+        <p class="muted" id="search-meta"></p>
+      </div>
+      <div id="search-notice"></div>
+      <div class="grid" id="results-grid" aria-busy="false"></div>
+    </section>
+
+    <!-- Vue : réviser -->
+    <section class="view" id="view-review" data-view="review" hidden>
+      <div class="results-head first">
+        <div>
+          <p class="eyebrow">Réviser</p>
+          <h2>Teste tes connaissances</h2>
+        </div>
+        <p class="muted" id="review-meta"></p>
+      </div>
+      <div id="review-root"></div>
+    </section>
+
+    <!-- Vue : favoris -->
+    <section class="view" id="view-favorites" data-view="favorites" hidden>
+      <div class="results-head first">
+        <div>
+          <p class="eyebrow">Collection</p>
+          <h2>Mes favoris</h2>
+        </div>
+        <p class="muted" id="fav-meta"></p>
+      </div>
+      <div class="grid" id="fav-grid"></div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>BIONEX — Archives de la Nature &amp; du Vivant</p>
+  </footer>
+
+  <!-- Modale de lecture -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1" data-cat="default">
+      <div class="modal-bar">
+        <button class="icon-btn" id="modal-back" type="button" aria-label="Revenir à la fiche précédente" hidden>←</button>
+        <span class="tag" id="modal-tag"></span>
+        <span class="grow"></span>
+        <button class="fav-btn pill" id="modal-fav" type="button" aria-pressed="false" data-label="Favoris">☆ Favoris</button>
+        <button class="icon-btn" id="modal-close" type="button" aria-label="Fermer la fiche">✕</button>
+      </div>
+      <div class="modal-scroll" id="modal-scroll">
+        <header class="modal-head">
+          <h2 id="modal-title"></h2>
+          <p class="muted" id="modal-desc"></p>
+          <div class="modal-tools" role="group" aria-label="Outils de la fiche">
+            <button type="button" id="tool-smaller" aria-label="Réduire le texte">A−</button>
+            <button type="button" id="tool-bigger" aria-label="Agrandir le texte">A+</button>
+            <button type="button" id="tool-share">Partager</button>
+          </div>
+        </header>
+        <div id="modal-body"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sr-only" id="status" role="status" aria-live="polite"></div>
+</body>
+</html>

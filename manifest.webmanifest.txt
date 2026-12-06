@@ -1,0 +1,13 @@
+{
+"name": "BIONEX — Archives de la Nature & du Vivant",
+"short_name": "BIONEX",
+"lang": "fr",
+"start_url": "./index.html",
+"scope": "./",
+"display": "standalone",
+"background_color": "#070d17",
+"theme_color": "#070d17",
+"icons": [
+{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+]
+}
